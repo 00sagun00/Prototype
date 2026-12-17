@@ -1,0 +1,13 @@
+{
+  "name": "prototype",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "dev": "concurrently -k -n backend,frontend -c blue,green \"npm --prefix backend start\" \"npm --prefix frontend run dev -- --host 127.0.0.1\"",
+    "build": "npm run build --prefix frontend",
+    "start": "npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
